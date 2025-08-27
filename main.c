@@ -39,7 +39,7 @@ int opcodeCount = 23;
 
 sLine lines[MAX_LINES];
 int lineCount = 0;
-char *valid_obcodes[MAX_LINES];
+char *valid_opcodes[MAX_LINES];
 int validLineCount = 0;
 
 sSymbol symbolTable[MAX_SYMBOLS];
@@ -372,7 +372,7 @@ void generateObjectCode( sLine *line )
 
     if( line->objectCode[0] != '\0' && strcmp(line->objectCode, "ERROR") != 0 )
     {
-        valid_obcodes[validLineCount] = line->objectCode;
+        valid_opcodes[validLineCount] = line->objectCode;
         validLineCount++;
     }
 
@@ -405,7 +405,7 @@ void create_object_program()
 
     for( int i = 0; i < validLineCount; i++ )
     {
-        length[i / 6] += strlen( valid_obcodes[i] );
+        length[i / 6] += strlen( valid_opcodes[i] );
     }
 
     for( int i = 0; i < lineCount; i++ )
@@ -429,7 +429,7 @@ void create_object_program()
         {
             fprintf( pFile, "T^%06X^%02X^", i * 6, length[i / 6] / 2 );
         }
-        fprintf( pFile, "%s", valid_obcodes[i] );
+        fprintf( pFile, "%s", valid_opcodes[i] );
         if( (i + 1) % 6 == 0 || i == validLineCount - 1 )
         {
             fprintf(pFile, "\n" );
